@@ -1,0 +1,205 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.box {
+  margin: 0 auto;
+  background: white;
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 3px;
+  background: #007bff;
+  color: white;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.tag {
+  text-decoration: none;
+  padding: 20px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 3px;
+  background: rgb(255, 123, 0);
+  color: white;
+}
+
+.tag:hover {
+  background: rgb(201, 97, 0);
+}
+
+ul {
+  margin-top: 10px;
+  padding-left: 15px;
+}
+
+li {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.total {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px; 
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+}
+
+.box {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.TxtTelaInicial{
+  padding: auto;
+  position: fixed;
+  font-size: 100px;
+  color: orange;
+  border-radius: 25px;
+   font-family: "Comfortaa", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500px;
+  font-style: normal;
+}
+
+.tagVoltar {
+  text-decoration: none;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 3px;
+  background: rgb(255, 123, 0);
+  color: white;
+}
+
+.tagVoltar:hover {
+  background: rgb(201, 97, 0);
+}
+
+/* O CONTAINER que faz o cálculo central */
+        .container-central {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* A matemática mágica aqui */
+            
+            display: flex;       /* Coloca as chips lado a lado */
+            gap: 15px;          /* Espaçamento entre elas */
+            text-align: center;
+        }
+
+        /* Estilização das suas Chips baseada na imagem */
+        .centralizar-a-tag {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            width: 180px;        /* Largura fixa para parecer botões iguais */
+            height: 120px;       /* Altura para o formato retangular da foto */
+            
+            background-color: #ff8c00; /* Laranja da imagem */
+            color: white;
+            text-decoration: none;    /* Remove o sublinhado do link */
+            font-weight: bold;
+            border-radius: 8px;
+            padding: 10px;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Efeito visual ao passar o mouse */
+        .centralizar-a-tag:hover {
+            transform: scale(1.05); /* Dá um leve zoom */
+            background-color: #e67e00;
+        }
+
+
+.rodape{
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  color: #777;
+  width: 100%;
+}
+
+.BtelaInicial{
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column; /* Organiza os elementos em coluna (Main em cima, Footer embaixo) */
+  min-height: 100vh;      /* Garante que o corpo tenha o tamanho da tela inteira */
+  font-family: 'Comfortaa', sans-serif;
+  background-color: #f9f9f9;
+}
+
+/* O conteúdo principal cresce e ocupa o espaço vazio */
+.conteudo-principal {
+  flex: 1;                /* Faz este bloco "esticar", empurrando o footer para o fim */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centraliza verticalmente o título e os botões */
+  align-items: center;     /* Centraliza horizontalmente */
+}
+
+

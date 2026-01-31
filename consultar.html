@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<link rel="stylesheet" href="style.css">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="image/icone.ico">
+    <title>Consulta de Produtos</title>
+    <style>
+        /* Estilo para permitir a rolagem (scroll) que você pediu */
+        .container-scroll {
+            max-height: 500px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .item-produto {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .item-produto:hover {
+            background-color: #f9f9f9;
+        }
+
+        /* Faz o item da lista ser uma linha flexível */
+        .item-produto {
+            display: flex;
+            justify-content: space-between;
+            /* Empurra o texto para um lado e o botão para o outro */
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            cursor: pointer;
+        }
+
+        .item-produto:hover {
+            background-color: #f9f9f9;
+        }
+
+        /* Estilo do botão de venda */
+        .btn-venda {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-venda:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Consulta de Produtos</h1>
+    <a href="index.html" class="tagVoltar">Voltar</a>
+    <br><br>
+    <input type="text" id="inputBusca" placeholder="Pesquisar produto pelo nome..." onkeyup="filtrarProdutos()">
+    <div class="container-scroll">
+        <ul id="listaConsultaCompleta"></ul>
+    </div>
+
+    <script src="consulta.js"></script>
+</body>
+
+</html>

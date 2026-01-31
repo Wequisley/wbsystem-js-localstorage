@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="image/icone.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordem de Serviço</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .form-servico {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-servico input,
+        .form-servico button {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .form-servico button {
+            grid-column: span 2;
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .resumo-financeiro {
+            display: flex;
+            justify-content: space-around;
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: sans-serif;
+            font-weight: bold;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-pagamento {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+        }
+
+        .btn-pix {
+            background-color: #32bcad;
+        }
+
+        .btn-dinheiro {
+            background-color: #28a745;
+        }
+
+        .btn-cartao {
+            background-color: #6f42c1;
+        }
+
+        .btn-cartaoDebito {
+            background-color: #007bff;
+        }
+
+        .btn-cancelar {
+            background-color: #6c757d;
+            margin-top: 10px;
+        }
+
+        input.modal-input {
+            width: 80%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Ordem de Serviço</h1>
+        <nav style="margin-bottom: 20px;"><button class="tagVoltar"
+                onclick="window.location.href='index.html'">Voltar</button>
+        </nav>
+        <div class="form-servico">
+            <div><label>Data Entrada:</label><input type="date" id="dataEntrada" style="width: 95%;"></div>
+            <div><label>Prazo Entrega:</label><input type="date" id="dataPrazo" style="width: 100%;"></div>
+            <input type="text" id="cliente" placeholder="Nome do Cliente" style="grid-column: span 2;">
+            <input type="text" id="tipoServico" placeholder="Descrição do Serviço" style="grid-column: span 2;">
+            <input type="number" id="valorCobrado" placeholder="Valor Cobrado (R$)">
+            <input type="number" id="custoServico" placeholder="Custo Material (R$)">
+            <button onclick="adicionarServico()">REGISTRAR ENTRADA</button>
+        </div>
+
+        <hr>
+        <h2>Serviços Pendentes</h2>
+        <table width="100%" border="1" style="border-collapse: collapse;">
+            <thead>
+                <tr style="background: #eee;">
+                    <th>Entrada</th>
+                    <th>Prazo</th>
+                    <th>Cliente</th>
+                    <th>Serviço</th>
+                    <th>Valor</th>
+                    <th>Custo</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="corpoServicos"></tbody>
+        </table>
+
+        <br>
+        <hr>
+        <h2>Histórico de Finalizados</h2>
+        <div id="resumoMensal" class="resumo-financeiro"></div>
+        <div id="estatisticasPagamento"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px;">
+        </div>
+        <table width="100%" border="1" style="border-collapse: collapse; border-color: #28a745;">
+            <thead>
+                <tr style="background: #d4edda;">
+                    <th>Concluído</th>
+                    <th>Cliente</th>
+                    <th>Serviço</th>
+                    <th>Pagamento</th>
+                    <th>Valor</th>
+                    <th>Lucro</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="corpoFinalizados"></tbody>
+        </table>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <button onclick="baixarRelatorioServicos()"
+                style="background: #007bff; color: white; padding: 10px; flex: 1; border:none; border-radius:5px; cursor:pointer;">📥
+                BAIXAR DADOS (CSV)</button>
+            <button onclick="document.getElementById('inputImportar').click()"
+                style="background: #6c757d; color: white; padding: 10px; flex: 1; border:none; border-radius:5px; cursor:pointer;">📤
+                IMPORTAR DADOS (CSV)</button>
+            <input type="file" id="inputImportar" accept=".csv" style="display: none;"
+                onchange="importarDadosServicos(event)">
+            <button onclick="resetarTodosServicos()"
+                style="background: #343a40; color: white; padding: 10px; flex: 1; border:none; border-radius:5px; cursor:pointer;">⚠️
+                RESETAR</button>
+        </div>
+    </div>
+
+    <div id="modalPagamento" class="modal">
+        <div class="modal-content">
+            <div id="etapa1">
+                <h3>Forma de Pagamento</h3>
+                <button class="btn-pagamento btn-pix" onclick="proximoPasso('Pix')">Pix</button>
+                <button class="btn-pagamento btn-dinheiro" onclick="proximoPasso('Dinheiro')">Dinheiro</button>
+                <button class="btn-pagamento btn-cartaoDebito" onclick="proximoPasso('Débito')">Débito</button>
+                <button class="btn-pagamento btn-cartao" onclick="proximoPasso('Crédito')">Crédito</button>
+            </div>
+            <div id="etapaCartao" style="display:none;">
+                <h3 id="txtCartao">Configurar Taxas</h3>
+                <label>Taxa da Maquininha (%):</label><br>
+                <input type="number" id="taxaMaquininha" class="modal-input" value="0" step="0.01"><br>
+                <div id="divParcelas">
+                    <label>Parcelas:</label><br>
+                    <select id="qtdParcelas" class="modal-input">
+                        <option value="1">1x (À vista)</option>
+                        <option value="2">2x</option>
+                        <option value="3">3x</option>
+                        <option value="4">4x</option>
+                        <option value="5">5x</option>
+                        <option value="6">6x</option>
+                        <option value="7">7x</option>
+                        <option value="8">8x</option>
+                        <option value="9">9x</option>
+                        <option value="10">10x</option>
+                        <option value="11">11x</option>
+                        <option value="12">12x</option>
+                    </select>
+                </div>
+                <button class="btn-pagamento btn-dinheiro" onclick="finalizarComCartao()">Finalizar</button>
+            </div>
+            <button class="btn-pagamento btn-cancelar" onclick="fecharModal()">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="servicos.js"></script>
+</body>
+
+</html>
